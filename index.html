@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RACE ELITE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" type="module"></script>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+    <div class="grid-overlay"></div>
+
+    <main>
+        <section class="intro">
+            <div class="small-title">
+                RACING
+            </div>
+
+            <h1>
+                RACING<br>
+                <p>TRACK.</p>
+            </h1>
+
+
+
+            <div class="levels">
+
+                <a href="#" class="level-card card-one mode-btn" data-mode="easy">
+                    <div class="card-content">
+                        <h2>STREET<br>START</h2>
+                    </div>
+                    <div class="card-bottom">
+                        <p>BEGINNER</p>
+                        <p class="card-arrow">↗</p>
+                    </div>
+                </a>
+
+
+
+                <a href="#" class="level-card card-three mode-btn" data-mode="hard">
+                    <div class="card-content">
+                        <h2>FINAL<br>FURY</h2>
+                    </div>
+                    <div class="card-bottom">
+                        <p>EXPERT</p>
+                        <p class="card-arrow">↗</p>
+                    </div>
+                </a>
+            </div>
+
+            <div id="locationPopup" class="popup hidden">
+                <div class="popup-content">
+                    <button id="closePopup" class="close-popup">×</button>
+                    <h1 id="popupTitle">CHOOSE YOUR LOCATION</h1>
+                    <p>Select your racing track</p>
+
+                    <div class="location-options">
+                        <button id="btnNormal">
+                            NORMAL
+                            <span>CLASSIC RACING</span>
+                        </button>
+                        <button id="btnDesert">
+                            DESERT
+                            <span>HOT DESERT TRACK</span>
+                        </button>
+                        <button id="btnRain">
+                            RAIN / SNOW
+                            <span>EXTREME WEATHER</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+            <div class="instructions">
+                <p>INSTRUCTIONS</p>
+                <p>Press a for acceleration</p>
+                <p>Press d for brake</p>
+                <p>Press "<" for left lane</p>
+                <p>Press ">" for right lane</p>
+            </div>
+
+        <section class="car-section">
+            <div class="car-number">GT / 001</div>
+
+            <div class="car">
+                <img src="imgs/sports-car.png" alt="Featured racing car">
+            </div>
+
+            <div class="car-caption">
+                <p>BUILT FOR SPEED.</p>
+                <p>MADE TO WIN.</p>
+            </div>
+
+            <div class="vertical-text">RACE BEYOND LIMITS — 2026</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>RACING EXPERIENCE</p>
+        <p>CHOOSE YOUR DESTINY </p>
+        <p>PLAY LIKE A RACER</p>
+
+    </footer>
+
+</body>
+
+</html>

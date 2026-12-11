@@ -1,0 +1,639 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #781B0A;
+    color: white;
+}
+
+body {
+    overflow-x: hidden;
+    background-size: 100% 100%;
+}
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #c43b16;
+    filter: blur(180px);
+    opacity: 0.3;
+    top: 100px;
+    right: 100px;
+    z-index: 0;
+}
+
+.grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#car {
+    height: 32px;
+    width: 30px;
+    object-fit: contain;
+}
+
+#game {
+    background-color: black;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+}
+
+#player {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-image: url("imgs/player.png");
+    background-repeat: no-repeat;
+    transform-origin: center center;
+}
+
+#dead {
+    position: absolute;
+    display: block;
+    height: 50px;
+    width: 50px;
+    background-color: rgb(221, 193, 193);
+}
+
+.enemy {
+    position: absolute;
+    display: block;
+    height: 50px;
+    width: 50px;
+    background-color: rgb(0, 255, 47);
+}
+
+#player {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-image: url("imgs/player.png");
+    background-repeat: no-repeat;
+
+}
+
+#player.a-0 {
+    background-position: -0px
+}
+
+#player.a-1 {
+    background-position: -32px
+}
+
+#player.a-2 {
+    background-position: -64px
+}
+
+#player.a-3 {
+    background-position: -96px
+}
+
+#player.a-4 {
+    background-position: -128px
+}
+
+#player.a-5 {
+    background-position: -160px
+}
+
+#player.a-6 {
+    background-position: -192px
+}
+
+#player.a-7 {
+    background-position: -224px
+}
+
+#game {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+#game.easy {
+    background-image: url("imgs/easyrace2.jpg");
+}
+#game.easy-desert {
+    background-image: url("imgs/desert-track.png"); 
+}
+#game.easy-rain {
+    background-image: url("imgs/coldtrack.png");   
+}
+
+#game.hard {
+    background-image: url("imgs/easyrace2.jpg");    
+}
+#game.hard-desert {
+    background-image: url("imgs/desert-track.png"); 
+}
+#game.hard-rain {
+    background-image: url("imgs/coldtrack.png");   
+}
+.cone,
+.box,
+.side {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.cone {
+    background-image: url("imgs/cone.png");
+    left: 800px;
+    top: 460px;
+}
+
+.side {
+    background-image: url("imgs/side.png");
+    left: 1015px;
+    top: 300px;
+}
+
+.box {
+    background-image: url("imgs/box.png");
+    left: 625px;
+    top: 100px;
+}
+
+.level1,
+.level2,
+.level3 {
+    background-color: #43150d;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: #ff6b35;
+}
+
+
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 7%;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+h1 {
+    font-size: clamp(65px, 8vw, 110px);
+    line-height: 0.9;
+    margin: 30px 0;
+    font-weight: 900;
+}
+
+.select-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+
+
+.select-line {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.levels {
+    display: flex;
+    gap: 15px;
+}
+
+.level-card {
+    flex: 1;
+    min-width: 0;
+    height: 210px;
+    padding: 15px;
+    background: #43150d;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.popup.hidden {
+    display: none;
+}
+
+.popup-content {
+    position: relative;
+    width: 85%;
+    max-width: 550px;
+    padding: 45px 30px;
+    background: #391616;
+    border: 2px solid #781B0A;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 35px rgba(255, 61, 61, 0.25);
+    animation: popupAppear 0.3s ease;
+}
+
+.popup-content h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.popup-content p {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.location-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.location-options button {
+    padding: 18px;
+    background: #391616;
+    border: 1px solid #781B0A;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.25s;
+}
+
+.location-options button span {
+    display: block;
+    font-size: 10px;
+    color: #781B0A;
+    margin-top: 6px;
+}
+
+.location-options button:hover {
+    background: #781B0A;
+    color: black;
+    transform: scale(1.04);
+}
+
+.location-options button:hover span {
+    color: black;
+}
+
+.close-popup {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.level-card:hover {
+    transform: translateY(-2px);
+    border-color: #ff6b35;
+    background: #592014;
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.card-content p {
+    font-size: 10px;
+    margin-bottom: 10px;
+    color: #ff9a70;
+}
+
+.card-content h2 {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.card-arrow {
+    color: #ff6b35;
+    font-size: 20px;
+}
+
+.car-section {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-number {
+    align-self: flex-start;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.car {
+    width: 100%;
+}
+
+.car img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+.car-caption {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.vertical-text {
+    position: absolute;
+    right: -35px;
+    top: 40%;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.6;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 7%;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 10px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.instructions {
+
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#died {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 80%;
+    max-width: 550px;
+    padding: 35px;
+
+    background: #f7f3df;
+    border: 3px solid white;
+    border-radius: 20px;
+
+    text-align: center;
+    color: #333;
+
+    box-sizing: border-box;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.7);
+}
+
+#died.show {
+    display: block;
+}
+
+#died h1 {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 45px;
+    color: #302735;
+    margin: 15px 0 35px;
+}
+
+#died p {
+    font-size: 23px;
+    color: #333;
+    margin-bottom: 35px;
+}
+
+#button a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 150px;
+    height: 55px;
+
+    background: #06D85F;
+    color: white;
+    border: 2px solid white;
+    border-radius: 30px;
+
+    font-size: 15px;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#button a:hover {
+    background: #04b94f;
+    transform: scale(1.05);
+}
+
+@media screen and (max-width: 700px) {
+    #died {
+        width: 90%;
+        padding: 25px;
+    }
+}
+
+#button {
+    background: #43150d;
+    border-radius: 5px;
+    color: white;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+}
+
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+    }
+
+    .intro,
+    .car-section {
+        width: 100%;
+    }
+
+    .car img {
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 550px) {
+
+
+    main {
+        padding: 35px 5%;
+    }
+
+    .levels {
+        flex-direction: column;
+    }
+
+    .level-card {
+        width: 100%;
+        height: 170px;
+    }
+
+    footer {
+        padding: 20px 5%;
+        font-size: 8px;
+    }
+
+    .vertical-text {
+        display: none;
+    }
+}
+
+#home {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+
+    width: 150px;
+    height: 55px;
+
+    background: rgb(73, 37, 37);
+    ;
+    color: white;
+    border: 2px solid white;
+    border-radius: 30px;
+
+    text-decoration: none;
+    box-sizing: border-box;
+
+    margin: 10px;
+    transition: all 0.3s ease;
+
+    cursor: pointer;
+}
+
+#home p {
+    font-size: 15px;
+    color: white;
+    margin: 0;
+}
+
+.game-timer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    text-align: center;
+    z-index: 100;
+    background: rgb(73, 37, 37);
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.game-timer span {
+    font-size: 14px;
+}
+
+.game-timer h2 {
+    font-family: monospace;
+    font-size: 28px;
+    margin: 5px 0 0;
+}
+#game {
+    position: relative;
+    z-index: 1;
+}

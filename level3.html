@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Level Hard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" type="module"></script>
+</head>
+<body data-level="hard">
+    <div id="game" class="hard">
+        <div class="cone"></div>
+        <div class="side"></div>
+        <div class="box"></div>
+
+        <a id="home" href="index.html"><p>Home</p></a>
+
+        <div class="game-timer">
+            <h3>Speltid</h3>
+            <h2 id="timerLabel1">00:00</h2>
+        </div>
+
+        <div id="died">
+            <h1>DIED!</h1>
+            <p>You crashed!</p>
+            <p>Rekord (High Score): <span id="bestTime">00:00</span></p>
+            <div id="button">
+                <a href="level3.html" class="level-card card-three">
+                    PLAY AGAIN
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
